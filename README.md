@@ -54,6 +54,8 @@ docker load -i streamlit-app.tar.gz
 # weitergeleitet
 # streamlit-app am Ende sagt, dass für den Cotainer unser neues Image
 # verwendet wird
+# -d bedeutet, dass der Container im Hintergrund (detached) gestartet
+# wird (damit wird unser Terminal nicht blockiert)
 docker run -d --name streamlit_app -p 8501:8501 streamlit-app
 ```
 
@@ -71,5 +73,7 @@ docker load -i streamlit-app.tar.gz
 # weitergeleitet
 # streamlit-app am Ende sagt, dass für den Cotainer unser neues Image
 # verwendet wird
+# -d bedeutet, dass der Container im Hintergrund (detached) gestartet
+# wird (damit wird unsere Eingabeaufforderung nicht blockiert)
 docker run -d --name streamlit_app -p 8501:8501 streamlit-app
 ```
