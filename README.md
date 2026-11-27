@@ -32,3 +32,44 @@ Wenn du ein neues Release deiner App veröffentlichen willst, committe zuerst al
 
 Nach Abschluss des Workflows erscheint die fertige .tar-Datei beim Release unter Assets und kann heruntergeladen werden.
 
+## Docker Image verwenden
+
+Nachdem ein neues Release veröffentlicht wurde, beginnt der Build Prozess im Hintergrund zu laufen. Dazu musst du nichts weiter tun. Du kannst dir den Status des Prozesses unter `Actions` oben in der Menüleiste auf Github anschauen. Sobald der Prozess abgeschlossen ist, erscheint das komprimierte Docker Image im Abschnitt `Assets` unterhalb der Release Notes in deinem neuen Release. Wie in `./.github/workflows/build_docker_container.yml` festgelegt, wird das komprimierte Image dort als `streamlit-app.tar.gz` aufgenommen. Dieses File kannst du (und jeder andere mit Zugriff zum Repository) herunterladen.
+
+Damit du (und jeder andere) das Docker Image benutzen kann, muss am jeweiligen Rechner Docker Desktop installiert sein (https://www.docker.com/products/docker-desktop/).
+
+Sobald Docker Desktop installiert ist und das Image File heruntergeladen wurde, kannst du das Image in Docker mit folgendem Befehl laden (ich gehe hier davon aus, dass du das Image File in den Download Ordner geladen hast).
+
+**Auf dem Mac:**
+
+```bash
+# gehe zu Downloads folder
+cd ~/Downloads
+
+# image laden
+docker load -i streamlit-app.tar.gz
+
+# startet einen neu Container (streamlit_app) und lässt diesen laufen
+# der Port deiner App wird auf den Part 8501 deines Betriebssystems
+# weitergeleitet
+# streamlit-app am Ende sagt, dass für den Cotainer unser neues Image
+# verwendet wird
+docker run -d --name streamlit_app -p 8501:8501 streamlit-app
+```
+
+**Auf Windows:**
+
+```shell
+# gehe zu Downloads folder
+cd %userprofile%\Downloads
+
+# image laden
+docker load -i streamlit-app.tar.gz
+
+# startet einen neu Container (streamlit_app) und lässt diesen laufen
+# der Port deiner App wird auf den Part 8501 deines Betriebssystems
+# weitergeleitet
+# streamlit-app am Ende sagt, dass für den Cotainer unser neues Image
+# verwendet wird
+docker run -d --name streamlit_app -p 8501:8501 streamlit-app
+```
