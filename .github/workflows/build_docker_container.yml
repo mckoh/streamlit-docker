@@ -1,25 +1,34 @@
+# Workflow name displayed in the GitHub Actions UI
 name: Docker Image Release
 
+# Trigger configuration: Runs automatically whenever a new GitHub Release is created
 on:
   release:
     types: [created]
 
 jobs:
   build_and_release:
+    # Execution environment
     runs-on: ubuntu-latest
+
+    # Required permissions to attach files (assets) to the GitHub Release
     permissions:
       contents: write
 
     steps:
+      # 1. Clone the repository code onto the runner
       - name: Checkout project
         uses: actions/checkout@v4
 
+      # 2. Build the Docker image using the local Dockerfile and tag it as 'streamlit-app'
       - name: Build image
         run: docker build . --file Dockerfile --tag streamlit-app
 
+      # 3. Export the built Docker image into a tar archive and compress it with gzip
       - name: Save and compress Docker Image
         run: docker save streamlit-app | gzip > streamlit-app.tar.gz
 
+      # 4. Upload the compressed image archive as a downloadable asset to the GitHub Release
       - name: Upload Release Asset
         uses: softprops/action-gh-release@v2
         with:
